@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NenoLap | Laptop Repair, CCTV Solutions & Online Store — Muradnagar</title>
+  <meta name="description" content="NenoLap offers door-to-door laptop repair, SSD/RAM upgrades, CCTV installation, and online accessories store in Muradnagar, Ghaziabad." />
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:title" content="NenoLap | Laptop Repair, CCTV Solutions & Online Store" />
+  <meta property="og:description" content="Door-to-door laptop repair, SSD/RAM upgrades, CCTV installation & online accessories store in Muradnagar, Ghaziabad." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="logo/logo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LocalBusiness","name":"NenoLap","telephone":"+91-80771-76854","email":"nenolap042@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Mandir Wali Gali, Railway Road","addressLocality":"Muradnagar","addressRegion":"Uttar Pradesh","postalCode":"201206","addressCountry":"IN"},"openingHours":"Mo-Sa 10:00-18:00"}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="module" src="js/config.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/billing.js"></script>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container flex-between">
+      <div class="top-bar-group">
+        <span>📍 Mandir Wali Gali, Railway Road, Muradnagar, Ghaziabad (201206)</span>
+        <span>🕒 Mon – Sat: 10:00 AM – 6:00 PM</span>
+      </div>
+      <div class="msme-pill" id="topBarPill">✓ Govt. MSME Certified Enterprise</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="header-row">
+        <div class="brand-cluster">
+          <a href="javascript:void(0)" onclick="switchView('services')" class="logo-wrap">
+            <img src="logo/logo.png" alt="NenoLap Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<strong style=color:#fff;font-size:1.2rem;>Neno<span style=color:#38bdf8;>Lap</span></strong>'" />
+          </a>
+          <div class="msme-badge" id="headerServicesBadge">
+            <img src="assets/msme-certified.png" alt="MSME Certified" onerror="this.style.display='none'" />
+            <div><strong>MSME Certified</strong><span>Trusted Service Partner</span></div>
+          </div>
+          <span class="store-badge" id="headerStoreBadge" style="display:none;">🛒 ONLINE STORE</span>
+          <span class="admin-page-badge" id="headerAdminBadge" style="display:none;">⚙️ ADMIN PAGE</span>
+        </div>
+
+        <nav class="desktop-nav" id="servicesDesktopNav">
+          <a href="#laptop-repair" class="nav-link">Laptop Repair</a>
+          <a href="#cctv-solutions" class="nav-link">CCTV Security</a>
+          <a href="#repair-videos" class="nav-link">Videos</a>
+          <a href="#customer-feedback" class="nav-link">Reviews</a>
+          <a href="#how-it-works" class="nav-link">How It Works</a>
+          <button type="button" onclick="openCustomerHistoryModal()" class="btn btn-secondary">📋 My Bookings / Orders</button>
+          <button type="button" onclick="switchView('store')" class="btn btn-secondary">🛒 Online Store</button>
+          <a href="tel:+918077176854" class="btn btn-secondary">📞 +91 80771 76854</a>
+          <a href="#contact-booking" class="btn btn-primary">Book Service</a>
+        </nav>
+
+        <button type="button" class="menu-toggle show-on-mobile" id="servicesMenuToggle" onclick="document.getElementById('mobileDrawer').classList.toggle('open')">☰ Menu</button>
+
+        <div class="header-actions" id="storeHeaderActions" style="display:none;">
+          <button type="button" onclick="switchView('services')" class="btn btn-secondary">← Repair Services</button>
+          <button type="button" onclick="openCustomerHistoryModal()" class="btn btn-secondary">📋 My Orders</button>
+          <button type="button" onclick="openCart()" class="btn cart-btn">🛍️ Cart <span class="cart-count" id="cartCount">0</span></button>
+        </div>
+
+        <div class="header-actions" id="adminHeaderActions" style="display:none;">
+          <button type="button" onclick="switchView('services')" class="btn btn-secondary">← Back to Website</button>
+          <button type="button" id="adminLogoutBtn" onclick="logoutAdmin()" class="btn btn-danger" style="display:none;">Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="javascript:void(0)" onclick="closeDrawer(); openCustomerHistoryModal()">📋 My Bookings / Orders</a>
+      <a href="javascript:void(0)" onclick="closeDrawer(); switchView('store')">🛒 Online Store</a>
+      <a href="tel:+918077176854" onclick="closeDrawer()">📞 +91 80771 76854</a>
+      <a href="#contact-booking" onclick="closeDrawer()">Book Service</a>
+      <a href="#laptop-repair" onclick="closeDrawer()">Laptop Repair Services</a>
+      <a href="#cctv-solutions" onclick="closeDrawer()">CCTV Security Solutions</a>
+      <a href="#repair-videos" onclick="closeDrawer()">Repairing Videos</a>
+      <a href="#customer-feedback" onclick="closeDrawer()">Customer Feedback</a>
+      <a href="#how-it-works" onclick="closeDrawer()">How It Works</a>
+    </div>
+  </header>
+
+  <!-- VIEW 1: SERVICES -->
+  <div id="servicesView">
+    <section class="hero">
+      <div class="container hero-layout">
+        <div>
+          <div class="eyebrow">⚡ Door-to-Door IT & Security Solutions</div>
+          <h1>Smart <span>Laptop Repair & CCTV Installation</span> at Your Doorstep</h1>
+          <p>Reliable hardware diagnostics, chip-level motherboard repair, SSD/RAM upgrades, and complete CCTV camera setups in Muradnagar & Ghaziabad.</p>
+          <div class="hero-btns">
+            <a href="#contact-booking" class="btn btn-primary btn-lg">Schedule Doorstep Visit</a>
+            <a href="https://wa.me/918077176854?text=Hello%20NenoLap%2C%20I%20would%20like%20to%20book%20a%20service." target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-lg">💬 WhatsApp Inquiry</a>
+          </div>
+          <div class="stats-strip">
+            <div class="stat-box"><strong>Same-Day</strong><span>Fast Turnaround</span></div>
+            <div class="stat-box"><strong class="text-cyan">100% Safe</strong><span>Data Privacy Assured</span></div>
+            <div class="stat-box"><strong>Doorstep</strong><span>Pickup & On-Site Setup</span></div>
+          </div>
+        </div>
+        <div class="spotlight-card">
+          <img src="logo/logo.jpg" alt="NenoLap Official" class="main-banner" onerror="this.src=FALLBACK_IMG" />
+          <div class="side-sub-grid">
+            <div class="side-sub-item"><img src="assets/door-to-door-service.jpg" alt="Door-to-Door" onerror="this.src=FALLBACK_IMG" /><span>Door-to-Door Service</span></div>
+            <div class="side-sub-item"><img src="assets/fast-and-safe.jpg" alt="Fast & Safe" onerror="this.src=FALLBACK_IMG" /><span>Fast & Safe Repair</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="brands-strip">
+      <div class="container flex-between">
+        <span class="brands-title">We Service & Install:</span>
+        <div class="brands-list"><span>HP</span><span>DELL</span><span>LENOVO</span><span>ASUS</span><span>ACER</span><span>APPLE MACBOOK</span><span>HIKVISION</span><span>CP PLUS</span><span>DAHUA</span></div>
+      </div>
+    </div>
+
+    <section id="laptop-repair" class="section">
+      <div class="container">
+        <div class="editorial-header">
+          <div><span class="sec-tag">IT Hardware & Performance</span><h2>Laptop Repair & Upgrade Services</h2><p>Precision repairs using high-grade replacement components with transparent pricing.</p></div>
+          <a href="#contact-booking" class="btn btn-secondary">Request Laptop Estimate</a>
+        </div>
+        <div class="grid-cards" id="laptopServicesGrid"></div>
+      </div>
+    </section>
+
+    <section id="cctv-solutions" class="section section-soft">
+      <div class="container">
+        <div class="editorial-header">
+          <div><span class="sec-tag cyan">Surveillance & Security</span><h2>CCTV Camera Installation & Maintenance</h2><p>End-to-end security camera deployment for homes, shops, offices, and commercial sites.</p></div>
+          <a href="#contact-booking" class="btn btn-secondary">Book Site Inspection</a>
+        </div>
+        <div class="grid-cards" id="cctvServicesGrid"></div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Simple 3-Step Process</span>
+          <h2>How NenoLap Doorstep Service Works</h2>
+          <p>Hassle-free repair and installation without stepping out of your home or office.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card"><div class="step-badge">1</div><h3>Book Online or Call</h3><p>Select your service or call +91 80771 76854 to share your laptop issue or CCTV requirement.</p></div>
+          <div class="step-card"><div class="step-badge">2</div><h3>Doorstep Pickup or Site Visit</h3><p>Our technician visits your location in Muradnagar/Ghaziabad for on-site CCTV work or safe pickup.</p></div>
+          <div class="step-card"><div class="step-badge">3</div><h3>Fast Repair & Quality Testing</h3><p>We complete repairs with reliable parts, run full checks, and deliver back to your doorstep.</p></div>
+        </div>
+        <div class="why-box"><img src="assets/why-choose-us.png" alt="Why Choose NenoLap" onerror="this.src=FALLBACK_IMG" /></div>
+      </div>
+    </section>
+
+    <section id="customer-feedback" class="section section-soft">
+      <div class="container split-booking">
+        <div class="form-panel">
+          <h3>Leave Customer Feedback</h3>
+          <p class="text-muted mb-3">Apna experience share karein — review turant list me dikhega.</p>
+          <form onsubmit="addFeedback(event)">
+            <div class="form-group"><label>Your Name *</label><input type="text" id="fbName" placeholder="e.g. Rahul Sharma" required /></div>
+            <div class="form-group"><label>Service / Product</label><input type="text" id="fbService" placeholder="e.g. SSD Upgrade / CCTV Setup" /></div>
+            <div class="form-group">
+              <label>Rating *</label>
+              <select id="fbRating" required>
+                <option value="5">★★★★★ (5/5)</option>
+                <option value="4">★★★★☆ (4/5)</option>
+                <option value="3">★★★☆☆ (3/5)</option>
+                <option value="2">★★☆☆☆ (2/5)</option>
+                <option value="1">★☆☆☆☆ (1/5)</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Feedback *</label><textarea id="fbText" rows="3" placeholder="Repair quality, timing aur support kaisa laga?" required></textarea></div>
+            <button type="submit" class="btn btn-primary w-100">Submit Feedback</button>
+            <div id="fbMsg" class="status-msg text-center"></div>
+          </form>
+        </div>
+        <div>
+          <div class="flex-between mb-3">
+            <div>
+              <h3>Verified Customer Reviews</h3>
+              <div id="avgRatingBadge" class="rating-summary-pill mt-2">★★★★★ 5.0 / 5 (0)</div>
+            </div>
+            <span class="sec-tag" id="fbCountTag">0 Reviews</span>
+          </div>
+          <div id="feedbackList"></div>
+        </div>
+      </div>
+
+      <div class="container" style="margin-top:42px; padding-top:32px; border-top:1px solid var(--border);">
+        <div class="editorial-header" style="margin-bottom:22px;">
+          <div>
+            <span class="sec-tag">Happy Customers</span>
+            <h2>Customer Photo Gallery</h2>
+            <p>NenoLap ke happy customers aur complete kiye gaye doorstep projects ki jhalak.</p>
+          </div>
+          <div class="slider-controls">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="slideContainer('customerGalleryGrid', -1)">←</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="slideContainer('customerGalleryGrid', 1)">→</button>
+          </div>
+        </div>
+        <div class="gallery-grid" id="customerGalleryGrid"></div>
+      </div>
+    </section>
+
+    <section id="repair-videos" class="section">
+      <div class="container">
+        <div class="editorial-header">
+          <div><span class="sec-tag cyan">Live Work Showcase</span><h2>Laptop & CCTV Repairing Videos</h2><p>Real motherboard fixes, SSD upgrades, and camera installations by NenoLap.</p></div>
+          <div class="slider-controls">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="slideContainer('repairVideosGrid', -1)">←</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="slideContainer('repairVideosGrid', 1)">→</button>
+          </div>
+        </div>
+        <div class="grid-cards" id="repairVideosGrid"></div>
+      </div>
+    </section>
+
+    <section id="contact-booking" class="section section-soft">
+      <div class="container split-booking">
+        <div class="info-panel">
+          <h3>Contact NenoLap</h3>
+          <p>Reach out directly to our Muradnagar service center for estimates, support, and doorstep visits.</p>
+          <div class="info-item"><strong>Direct Helpline & Email</strong><a href="tel:+918077176854">+91 80771 76854</a><br/><span>nenolap042@gmail.com</span></div>
+          <div class="info-item"><strong>Service Center Location</strong><span>Mandir Wali Gali, Railway Road, Muradnagar, Ghaziabad - 201206</span></div>
+          <div class="info-item"><strong>Certification</strong><span>MSME Registered Laptop & Surveillance Service Provider</span></div>
+          <div class="info-item"><strong>Service Hours</strong><span>Monday – Saturday: 10:00 AM to 6:00 PM</span></div>
+          <a href="https://wa.me/918077176854" target="_blank" rel="noopener noreferrer" class="btn btn-wa w-100 mt-2 btn-lg">💬 Message on WhatsApp</a>
+        </div>
+
+        <div class="form-panel">
+          <h3>Request a Service Callback</h3>
+          <p class="text-muted mb-3">Your booking will be saved locally and emailed to NenoLap.</p>
+          <form onsubmit="handleBooking(event)">
+            <div class="form-group"><label>Full Name *</label><input type="text" id="bName" placeholder="Enter your name" required /></div>
+            <div class="form-group"><label>Mobile Number *</label><input type="tel" id="bPhone" maxlength="10" pattern="[0-9]{10}" placeholder="Enter 10-digit phone number" required /></div>
+            <div class="form-group"><label>Service Required *</label><select id="bService" required></select></div>
+            <div class="form-group"><label>Complete Address *</label><input type="text" id="bAddress" placeholder="House/Shop No., Area, Muradnagar / Ghaziabad" required /></div>
+            <div class="form-group">
+              <label>PIN Code *</label>
+              <input type="text" id="bPin" maxlength="6" pattern="[0-9]{6}" placeholder="e.g. 201206" oninput="checkServicePin()" required />
+              <div id="bPinMsg" class="pin-status"></div>
+            </div>
+            <div class="form-group"><label>Additional Details (Optional)</label><textarea id="bNote" rows="3" placeholder="Laptop model or number of CCTV cameras..."></textarea></div>
+
+            <div class="consent-box mb-3">
+              <label class="flex" style="align-items:flex-start;">
+                <input type="checkbox" id="bConsent" required style="margin-top:3px;" />
+                <span style="flex:1;">I agree to <strong>Terms & Conditions</strong></span>
+              </label>
+              <div class="consent-preview">
+                <button type="button" class="link-btn" id="bTermsToggleBtn" style="font-size:.82rem;" aria-expanded="false" onclick="toggleBookingTerms()">
+                  Terms & Conditions देखें (Show all conditions)
+                </button>
+                <div id="bTermsDetails" style="display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);">
+                  <div style="margin-bottom:8px;">
+                    <strong style="color:var(--dark);">English</strong>
+                    <ul style="padding-left:18px;margin-top:4px;">
+                      <li><strong>Data Backup:</strong> Back up your data before pickup/repair; NenoLap is not responsible for data loss.</li>
+                      <li><strong>Inspection Fee:</strong> ₹350 diagnosis/visiting fee applies (payable upon approval).</li>
+                      <li><strong>Dead-Unit Risk:</strong> Liquid damage, burnt ICs, or severe motherboard faults carry a risk of the device becoming completely dead during diagnosis/repair.</li>
+                      <li><strong>Warranty Scope:</strong> Physical/liquid damage, tampering, or unauthorized opening voids warranty.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <strong style="color:var(--dark);">हिन्दी (Hindi)</strong>
+                    <ul style="padding-left:18px;margin-top:4px;">
+                      <li><strong>डेटा बैकअप:</strong> पिकअप या रिपेयर से पहले डेटा बैकअप कर लें; डेटा लॉस के लिए सर्विस सेंटर ज़िम्मेदार नहीं होगा।</li>
+                      <li><strong>जांच शुल्क:</strong> ₹350 डायग्नोसिस/विज़िटिंग शुल्क लागू होगा।</li>
+                      <li><strong>डिवाइस बंद होने का जोखिम:</strong> लिक्विड डैमेज, जली IC या गंभीर मदरबोर्ड खराबी में जांच/रिपेयर के दौरान यूनिट डेड होने का जोखिम रहता है।</li>
+                      <li><strong>वारंटी नियम:</strong> फिजिकल/लिक्विड डैमेज या छेड़छाड़ (टैम्परिंग) पर वारंटी समाप्त मानी जाएगी।</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-lg">Confirm Booking</button>
+            <div id="serviceBookingSavedMsg" class="status-msg text-center"></div>
+            <div id="serviceWaShareBox" class="mt-2"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer-cols">
+          <div><img src="logo/logo.png" alt="NenoLap" onerror="this.style.display='none'" /><p>MSME Certified Door-to-Door Laptop Repair & CCTV Camera Installation Service in Muradnagar, Ghaziabad.</p></div>
+          <div>
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="javascript:void(0)" onclick="openCustomerHistoryModal()">Track My Service & Order History</a></li>
+              <li><a href="javascript:void(0)" onclick="switchView('store')">Online Parts & Accessories Store</a></li>
+              <li><a href="#laptop-repair">Laptop Repair Services</a></li>
+              <li><a href="#cctv-solutions">CCTV Security Solutions</a></li>
+              <li><a href="#customer-feedback">Customer Feedback</a></li>
+              <li><a href="#repair-videos">Repairing Videos</a></li>
+              <li><a href="#contact-booking">Book Doorstep Visit</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Reach Us</h4>
+            <ul><li>Mandir Wali Gali, Railway Road</li><li>Muradnagar, Ghaziabad - 201206</li><li><a href="tel:+918077176854">Phone: +91 80771 76854</a></li><li>Email: nenolap042@gmail.com</li></ul>
+          </div>
+        </div>
+        <div class="footer-bottom"><span>&copy; 2026 NenoLap. All Rights Reserved.</span><span>MSME Certified Enterprise • Muradnagar, Ghaziabad</span></div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- VIEW 2: ONLINE STORE -->
+  <div id="storeView" style="display:none;">
+    <section class="store-hero">
+      <div class="container flex-between">
+        <div>
+          <h1>Laptop Parts, Mobile Accessories & CCTV Store</h1>
+          <p>Order OEM laptop batteries, chargers, NVMe SSDs, fast mobile chargers, earbuds, power banks, and CCTV kits with doorstep delivery, UPI QR & COD.</p>
+        </div>
+        <div class="flex">
+          <button type="button" onclick="openCustomerHistoryModal()" class="btn btn-secondary btn-lg">📋 Check My Orders</button>
+          <a href="https://wa.me/918077176854?text=Hello%20NenoLap%2C%20I%20want%20to%20enquire%20about%20a%20product." target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-lg">💬 Bulk / Custom Order</a>
+        </div>
+      </div>
+    </section>
+
+    <main class="container">
+      <div class="toolbar">
+        <div class="filter-tabs" id="categoryTabs">
+          <button type="button" class="tab-btn active" onclick="filterCategory('All', this)">All Products</button>
+          <button type="button" class="tab-btn" onclick="filterCategory('Laptop Parts', this)">Laptop Parts</button>
+          <button type="button" class="tab-btn" onclick="filterCategory('Mobile Accessories', this)">Mobile Accessories</button>
+          <button type="button" class="tab-btn" onclick="filterCategory('CCTV & Security', this)">CCTV & Security</button>
+          <button type="button" class="tab-btn" onclick="filterCategory('Accessories', this)">Computer Accessories</button>
+          <button type="button" class="tab-btn" onclick="filterCategory('Old Laptops', this)">💻 Old Laptops</button>
+        </div>
+        <div class="search-controls">
+          <input type="text" id="searchInput" placeholder="🔍 Search SSD, Charger, Earbuds, CCTV..." oninput="renderProducts()" />
+          <select id="sortSelect" onchange="renderProducts()">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="in-stock">In Stock First</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-cards" id="productGrid"></div>
+    </main>
+  </div>
+
+  <!-- VIEW 3: FULL-PAGE ADMIN LOGIN -->
+  <div id="adminLoginView" class="admin-page-wrap" style="display:none;">
+    <div class="container">
+      <div class="admin-login-page">
+        <div class="flex-between mb-3">
+          <h3>🔐 Admin Login</h3>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="switchView('services')">← Website</button>
+        </div>
+        <form id="loginForm">
+          <div class="form-group"><label>Admin Username</label><input type="text" id="adminUsernameInput" required /></div>
+          <div class="form-group"><label>Admin Password</label><input type="password" id="adminPasswordInput" required /></div>
+          <button type="submit" class="btn btn-primary w-100">Open Stratify Admin Page</button>
+          <div class="text-center mt-3"><button type="button" class="link-btn" onclick="const b=$('forgotPasswordBox');b.style.display=b.style.display==='none'?'block':'none'">Forgot / Reset Password?</button></div>
+        </form>
+        <div id="forgotPasswordBox" class="admin-card-box mt-3" style="display:none;">
+          <h4 class="mb-2 text-purple">Reset Admin Credentials</h4>
+          <div class="form-group mb-2"><label>Recovery Key</label><input type="text" id="recoveryKeyInput" /></div>
+          <div class="flex"><button type="button" class="btn btn-admin btn-sm" style="flex:1" onclick="resetAdminWithRecoveryKey()">Reset to Default</button><button type="button" class="btn btn-secondary btn-sm" style="flex:1" onclick="sendToEmail('NenoLap Reset Alert',{RequestedAt:new Date().toLocaleString('en-IN'),Username:adminUsername},'forgotStatusMsg')">Email Alert</button></div>
+          <div id="forgotStatusMsg" class="status-msg"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 4: FULL-PAGE ADMIN DASHBOARD -->
+  <div id="adminDashboardView" class="admin-page-wrap" style="display:none;">
+    <div class="container">
+      <div class="stratify-window">
+        <div class="stratify-topbar">
+          <div class="win-dots"><i></i><i></i><i></i></div>
+          <div class="win-url-pill">nenolap.in/admin — Full-Page Workspace</div>
+          <div class="flex">
+            <button type="button" onclick="resetDefaultProducts()" class="btn btn-secondary btn-sm">Reset Defaults</button>
+            <button type="button" onclick="switchView('services')" class="btn btn-secondary btn-sm">← Website</button>
+          </div>
+        </div>
+
+        <div class="stratify-body">
+          <aside class="stratify-sidebar">
+            <div class="stratify-user">
+              <div class="flex" style="gap:8px;">
+                <div class="stratify-avatar">NL</div>
+                <div>
+                  <div style="font-size:.86rem;font-weight:700;">NenoLap Admin</div>
+                  <div style="font-size:.7rem;color:#64748b;">Workspace</div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="stratify-nav-btn active" data-tab="home" onclick="switchAdminTab('home', this)">🏠 Home</button>
+            <button type="button" class="stratify-nav-btn" data-tab="billing" onclick="switchAdminTab('billing', this)">🧾 Billing (Same)</button>
+            <button type="button" class="stratify-nav-btn" data-tab="orders" onclick="switchAdminTab('orders', this)">📋 Bookings & Orders</button>
+            <button type="button" class="stratify-nav-btn" data-tab="products" onclick="switchAdminTab('products', this)">🛍️ Products</button>
+            <button type="button" class="stratify-nav-btn" data-tab="services" onclick="switchAdminTab('services', this)">🛠️ Services</button>
+            <button type="button" class="stratify-nav-btn" data-tab="media" onclick="switchAdminTab('media', this)">🎬 Videos & Reviews</button>
+
+            <div class="stratify-sec-label">Today</div>
+            <div id="sidebarRecentToday"></div>
+
+            <div class="stratify-sec-label">Earlier</div>
+            <div id="sidebarRecentEarlier"></div>
+
+            <div class="stratify-promo">
+              <strong id="sidebarPendingCount">0 Pending</strong>
+              <span>Export CSV or sync store settings</span>
+              <button type="button" class="stratify-promo-btn" onclick="exportCustomerRecordsCSV()">Export CSV</button>
+            </div>
+
+            <button type="button" class="stratify-nav-btn mt-2" data-tab="settings" onclick="switchAdminTab('settings', this)">⚙️ Settings</button>
+          </aside>
+
+          <main class="stratify-main">
+            <!-- HOME / OVERVIEW TAB -->
+            <section id="adminTab-home" class="stratify-tab-panel active">
+              <h2 class="welcome-title">Welcome, <span class="welcome-highlight">NenoLap! 👋</span></h2>
+              <div class="welcome-sub">How can we manage NenoLap today?</div>
+
+              <div class="stratify-top-grid">
+                <div class="sticky-note-card">
+                  <div class="flex-between mb-2">
+                    <strong style="font-size:.86rem;color:#713f12;">📌 Recent bookings & records</strong>
+                    <button type="button" class="link-btn" style="font-size:.76rem;color:#854d0e;" onclick="switchAdminTab('orders', document.querySelector('.stratify-nav-btn[data-tab=orders]'))">All</button>
+                  </div>
+                  <div id="stickyRecordsList"></div>
+                </div>
+
+                <div class="summary-widget">
+                  <div style="font-size:.8rem;color:#64748b;font-weight:600;margin-bottom:8px;">✨ Live business pulse</div>
+                  <div style="font-size:1.02rem;font-weight:700;margin-bottom:6px;">Revenue: <span class="text-purple" id="kpiRevenue">₹0</span></div>
+                  <div style="font-size:.84rem;color:#475569;">
+                    Total: <strong id="kpiTotalRecords">0</strong> • Pending: <strong style="color:#d97706;" id="kpiPendingRecords">0</strong> • Completed: <strong style="color:#15803d;" id="kpiCompletedRecords">0</strong> • Cancelled: <strong style="color:#b91c1c;" id="kpiCancelledRecords">0</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="suggested-grid">
+                <div class="suggested-card" onclick="switchAdminTab('billing', document.querySelector('.stratify-nav-btn[data-tab=billing]'))">
+                  <small>⚡ Service & Sale</small>
+                  <strong>Open NenoLap Billing Software</strong>
+                </div>
+                <div class="suggested-card" onclick="switchAdminTab('orders', document.querySelector('.stratify-nav-btn[data-tab=orders]'))">
+                  <small>⚡ Customer Queue</small>
+                  <strong>Manage Bookings & Orders</strong>
+                </div>
+              </div>
+
+              <div class="tasks-widget">
+                <div class="tasks-toolbar">
+                  <div class="flex">
+                    <strong>📋 My Tasks</strong>
+                    <span class="pill-tag pill-date" id="taskCountBadge">0</span>
+                    <div class="tasks-search">
+                      <span>🔍</span>
+                      <input type="text" id="homeTaskSearch" placeholder="Search for name..." oninput="renderHomeTasks()" />
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="prioritizePendingTasks()">✨ Prioritize Tasks</button>
+                </div>
+                <div id="homeTasksList"></div>
+              </div>
+            </section>
+
+            <!-- BILLING TAB -->
+            <section id="adminTab-billing" class="stratify-tab-panel">
+              <div class="flex-between mb-2">
+                <h4 class="text-purple">🧾 NenoLap - Service & Sale Billing Software</h4>
+                <div class="flex">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="reloadBillingFrame()">Reload Bill</button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="printBillingFrame()">Print Bill</button>
+                </div>
+              </div>
+              <div class="bill-frame-wrap">
+                <iframe id="billingIframe" title="NenoLap Service & Sale Billing Software"></iframe>
+              </div>
+            </section>
+
+            <!-- ORDERS TAB -->
+            <section id="adminTab-orders" class="stratify-tab-panel">
+              <div class="admin-card-box" style="border-color:var(--border-accent);background:#faf9ff;">
+                <div class="flex-between mb-3">
+                  <h4 class="text-purple">📋 Customer Bookings & Orders</h4>
+                  <div class="flex">
+                    <button type="button" onclick="exportCustomerRecordsCSV()" class="btn btn-secondary btn-sm">📥 Export CSV</button>
+                    <button type="button" onclick="customerRecords=[];setStore('nenolap_customer_records',[]);renderAdminCustomerRecords();renderAdminHome();" class="btn btn-danger btn-sm">🗑️ Clear All</button>
+                  </div>
+                </div>
+
+                <div class="flex mb-2">
+                  <input type="text" id="flagPhoneInput" placeholder="Flag / Block 10-digit phone..." style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;max-width:260px;" />
+                  <button type="button" class="btn btn-danger btn-sm" onclick="flagPhoneNumber()">🚩 Flag Number</button>
+                  <span id="flaggedPhonesList" class="text-muted" style="font-size:.8rem;"></span>
+                </div>
+
+                <div class="form-grid mb-2">
+                  <input type="text" id="adminCustomerSearch" placeholder="🔍 Search Name, Phone, Item..." oninput="renderAdminCustomerRecords()" style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;" />
+                  <select id="adminRecordTypeFilter" onchange="renderAdminCustomerRecords()" style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;">
+                    <option value="All">All Records</option>
+                    <option value="Service">Services</option>
+                    <option value="Product">Products</option>
+                  </select>
+                </div>
+                <div id="adminRecordsSummaryBar" style="font-size:.82rem;font-weight:700;margin-bottom:8px;"></div>
+                <div class="admin-table-wrap" style="max-height:360px;overflow-y:auto;">
+                  <table>
+                    <thead><tr><th>Date & ID</th><th>Customer & Risk</th><th>Type</th><th>Details & PIN</th><th>Amount & Payment</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody id="adminCustomerRecordsTable"></tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- PRODUCTS TAB -->
+            <section id="adminTab-products" class="stratify-tab-panel">
+              <form id="adminProductForm" class="admin-card-box" onsubmit="saveProduct(event)">
+                <h4 id="formModeTitle" class="mb-3 text-purple">+ Add New Product</h4>
+                <input type="hidden" id="editProductId" /><input type="hidden" id="uploadedImageData" />
+                <div class="form-grid">
+                  <div class="form-group"><label>Name *</label><input type="text" id="pName" required /></div>
+                  <div class="form-group"><label>Category *</label><select id="pCategory"><option>Laptop Parts</option><option>Mobile Accessories</option><option>CCTV & Security</option><option>Accessories</option><option>Old Laptops</option></select></div>
+                  <div class="form-group"><label>Price *</label><input type="number" id="pPrice" min="1" required /></div>
+                  <div class="form-group"><label>Old Price</label><input type="number" id="pOldPrice" min="1" /></div>
+                  <div class="form-group"><label>Image Path</label><input type="text" id="pImage" /></div>
+                  <div class="form-group"><label>Upload Photo</label><input type="file" accept="image/*" onchange="readFileToInput(event,'uploadedImageData','pImage')" /></div>
+                  <div class="form-group"><label>Stock</label><select id="pStock"><option>In Stock</option><option>Out of Stock</option></select></div>
+                  <div class="form-group full"><label>Description *</label><input type="text" id="pDesc" required /></div>
+                </div>
+                <div class="flex mt-2"><button type="submit" class="btn btn-primary" id="saveProductBtn">Save Product</button><button type="button" class="btn btn-secondary" id="cancelEditBtn" style="display:none;" onclick="resetAdminForm()">Cancel</button><span id="productSaveMsg" class="status-msg" style="margin:0;"></span></div>
+              </form>
+              <div class="admin-table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead><tbody id="adminProductTable"></tbody></table></div>
+            </section>
+
+            <!-- SERVICES TAB -->
+            <section id="adminTab-services" class="stratify-tab-panel">
+              <form id="adminServiceForm" class="admin-card-box" onsubmit="saveServiceCard(event)">
+                <h4 id="serviceFormTitle" class="mb-3 text-cyan">🛠️ Add / Edit Service Card</h4>
+                <input type="hidden" id="editServiceId" /><input type="hidden" id="uploadedServiceImageData" />
+                <div class="form-grid">
+                  <div class="form-group"><label>Section *</label><select id="sSection"><option value="cctv">CCTV</option><option value="laptop">Laptop</option></select></div>
+                  <div class="form-group"><label>Title *</label><input type="text" id="sTitle" required /></div>
+                  <div class="form-group"><label>Image Path</label><input type="text" id="sImg" /></div>
+                  <div class="form-group"><label>Upload Photo</label><input type="file" accept="image/*" onchange="readFileToInput(event,'uploadedServiceImageData','sImg')" /></div>
+                  <div class="form-group full"><label>Description *</label><input type="text" id="sDesc" required /></div>
+                </div>
+                <div class="flex mt-2"><button type="submit" class="btn btn-primary" id="saveServiceBtn">Add Service Card</button><button type="button" class="btn btn-secondary" id="cancelServiceEditBtn" style="display:none;" onclick="resetServiceForm()">Cancel</button><span id="serviceSaveMsg" class="status-msg" style="margin:0;"></span></div>
+                <div class="admin-table-wrap"><table><thead><tr><th>Section</th><th>Title</th><th>Actions</th></tr></thead><tbody id="adminServicesTable"></tbody></table></div>
+              </form>
+            </section>
+
+            <!-- MEDIA TAB -->
+            <section id="adminTab-media" class="stratify-tab-panel">
+              <div class="admin-card-box"><div class="flex-between mb-2"><h4 class="text-cyan">🎬 Videos</h4><button type="button" class="btn btn-primary btn-sm" onclick="$('videoModal').classList.add('open')">+ Add Video</button></div><div class="admin-table-wrap"><table><thead><tr><th>Title</th><th>Type</th><th>Source</th><th>Action</th></tr></thead><tbody id="adminVideosTable"></tbody></table></div></div>
+              <div class="admin-card-box"><h4 class="mb-2 text-purple">⭐ Reviews</h4><div class="admin-table-wrap"><table><thead><tr><th>Customer</th><th>Rating</th><th>Feedback</th><th>Action</th></tr></thead><tbody id="adminFeedbackTable"></tbody></table></div></div>
+
+              <div class="admin-card-box">
+                <h4 class="mb-2 text-cyan">📸 Customer Photo Gallery</h4>
+                <form onsubmit="saveGalleryPhoto(event)" class="mb-3">
+                  <input type="hidden" id="uploadedGalleryImageData" />
+                  <div class="form-grid">
+                    <div class="form-group mb-2"><label>Caption / Customer Name *</label><input type="text" id="galCaption" placeholder="e.g. Amit ji - Laptop SSD Upgrade" required /></div>
+                    <div class="form-group mb-2"><label>Photo Path / URL (Optional)</label><input type="text" id="galImg" placeholder="gallery/photo1.jpg" /></div>
+                    <div class="form-group full mb-2"><label>Upload Photo *</label><input type="file" accept="image/*" onchange="readFileToInput(event,'uploadedGalleryImageData','galImg')" /></div>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">+ Add Photo to Gallery</button>
+                </form>
+                <div class="admin-table-wrap">
+                  <table>
+                    <thead><tr><th>Photo</th><th>Caption</th><th>Action</th></tr></thead>
+                    <tbody id="adminGalleryTable"></tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- SETTINGS TAB -->
+            <section id="adminTab-settings" class="stratify-tab-panel">
+              <div class="credentials-change-box">
+                <strong>🔑 Change Admin Credentials & Recovery Key:</strong>
+                <div class="form-grid mt-2">
+                  <div class="form-group mb-2"><label>New Username</label><input type="text" id="newAdminUsernameInput" /></div>
+                  <div class="form-group mb-2"><label>New Password</label><input type="password" id="newAdminPasswordInput" /></div>
+                  <div class="form-group mb-2"><label>Confirm Password</label><input type="password" id="confirmAdminPasswordInput" /></div>
+                  <div class="form-group mb-2"><label>Recovery Key</label><input type="text" id="newRecoveryKeyInput" /></div>
+                  <div class="form-group full mb-2"><button type="button" onclick="changeAdminCredentials()" class="btn btn-admin w-100">Update Credentials</button></div>
+                </div>
+                <div id="credentialsStatusMsg" class="status-msg"></div>
+              </div>
+
+              <div class="admin-card-box">
+                <h4 class="mb-2 text-cyan">☁️ Firebase & Analytics Hook</h4>
+                <div class="form-grid"><div class="form-group mb-2"><label>Firebase Project ID</label><input type="text" id="fbProjectIdInput" /></div><div class="form-group mb-2"><label>GA4 Measurement ID</label><input type="text" id="gaMeasurementIdInput" /></div></div>
+                <div class="flex mt-2"><button type="button" onclick="cloudConfig={firebaseProjectId:$('fbProjectIdInput').value.trim(),gaMeasurementId:$('gaMeasurementIdInput').value.trim()};saveAll();$('cloudConfigMsg').innerText='✓ Saved!'" class="btn btn-admin btn-sm">Save Config</button><span id="cloudConfigMsg" class="status-msg" style="margin:0;"></span></div>
+              </div>
+
+              <div class="admin-card-box">
+                <h4 class="mb-2 text-purple">🚚 Delivery Settings</h4>
+                <div class="form-grid"><div class="form-group mb-2"><label>COD Charge (₹)</label><input type="number" id="codChargeInput" min="0" /></div><div class="form-group mb-2"><label>Free Delivery Above (₹)</label><input type="number" id="freeDeliveryMinInput" min="0" /></div></div>
+                <div class="flex mt-2"><button type="button" onclick="deliveryConfig={codCharge:Math.max(0,+$('codChargeInput').value||0),freeDeliveryMin:Math.max(0,+$('freeDeliveryMinInput').value||0)};saveAll();updateCheckout('cart');updateCheckout('bn');$('deliverySettingsMsg').innerText='✓ Saved!'" class="btn btn-admin btn-sm">Save Delivery</button><span id="deliverySettingsMsg" class="status-msg" style="margin:0;"></span></div>
+              </div>
+
+              <div class="admin-card-box">
+                <h4 class="mb-2 text-cyan">📱 UPI Settings</h4>
+                <label class="upi-toggle-row"><input type="checkbox" id="upiEnabledCheckbox" checked onchange="toggleUpiFieldsState()" /><span>Enable UPI Payment</span></label>
+                <input type="hidden" id="uploadedCustomQrData" />
+                <div class="form-grid" id="upiConfigFieldsGrid"><div class="form-group mb-2"><label>UPI ID *</label><input type="text" id="upiIdInput" /></div><div class="form-group mb-2"><label>Payee Name *</label><input type="text" id="upiPayeeNameInput" /></div><div class="form-group full mb-2"><label>Custom QR</label><input type="file" id="upiQrFileInput" accept="image/*" onchange="readFileToInput(event,'uploadedCustomQrData')" /></div></div>
+                <div class="flex mt-2"><button type="button" onclick="saveUpiSettings()" class="btn btn-admin btn-sm">Save UPI</button><button type="button" onclick="upiConfig.customQrImage='';$('uploadedCustomQrData').value='';saveAll()" class="btn btn-secondary btn-sm">Use Auto QR</button><span id="upiSettingsMsg" class="status-msg" style="margin:0;"></span></div>
+              </div>
+            </section>
+
+            <form class="command-bar" onsubmit="runAdminCommand(event)">
+              <span style="font-weight:800;color:var(--purple);">✦</span>
+              <input type="text" id="adminCommandInput" placeholder="Ask or jump: 'billing', 'orders', 'products', 'services', 'settings', or customer name..." />
+              <button type="submit" class="command-send">→</button>
+            </form>
+          </main>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-sticky-cta">
+    <a href="tel:+918077176854" class="btn btn-secondary">📞 Call Now</a>
+    <a href="https://wa.me/918077176854?text=Hello%20NenoLap%2C%20I%20need%20assistance." target="_blank" rel="noopener noreferrer" class="btn btn-wa">💬 WhatsApp</a>
+  </div>
+  <a href="https://wa.me/918077176854?text=Hello%20NenoLap%2C%20I%20need%20assistance%20with%20a%20service." target="_blank" rel="noopener noreferrer" class="floating-wa">💬 WhatsApp Us</a>
+
+  <!-- MODALS -->
+  <div class="overlay" id="termsModal">
+    <div class="modal-box" style="max-width:620px;">
+      <div class="modal-header">
+        <h3 id="termsModalTitle">Terms &amp; Conditions / नियम व शर्तें</h3>
+        <button type="button" class="close-btn" onclick="closeModal('termsModal')">✕</button>
+      </div>
+      <div id="termsModalBody" style="font-size:.88rem; line-height:1.65; color:var(--body);"></div>
+      <div class="flex mt-3" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="acceptTermsAndClose()">Accept &amp; Continue / स्वीकार करें</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="productDetailModal"><div class="modal-box"><div class="modal-header"><h3 id="pdTitle">Product Details</h3><button type="button" class="close-btn" onclick="closeModal('productDetailModal')">✕</button></div><div id="productDetailBody"></div></div></div>
+
+  <div class="overlay" id="galleryModal">
+    <div class="modal-box" style="max-width:640px;">
+      <div class="modal-header">
+        <h3 id="galModalTitle">Customer Photo</h3>
+        <button type="button" class="close-btn" onclick="closeModal('galleryModal')">✕</button>
+      </div>
+      <img id="galModalImg" src="" alt="Customer Photo" style="width:100%;max-height:420px;object-fit:contain;border-radius:12px;background:#0f172a;" />
+    </div>
+  </div>
+
+  <div class="overlay" id="videoModal">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-header"><h3>🎬 Add Repairing Video</h3><button type="button" class="close-btn" onclick="closeModal('videoModal')">✕</button></div>
+      <form onsubmit="saveRepairVideo(event)">
+        <div class="form-group"><label>Video Title *</label><input type="text" id="vidTitle" required /></div>
+        <div class="form-group">
+          <label>Source Type *</label>
+          <select id="vidType" onchange="$('vidSrcLabel').innerText=this.value==='youtube'?'YouTube URL or ID *':'Local MP4 Path *'">
+            <option value="youtube">YouTube Link / Video ID</option>
+            <option value="mp4">Local MP4 Path</option>
+          </select>
+        </div>
+        <div class="form-group"><label id="vidSrcLabel">YouTube URL or ID *</label><input type="text" id="vidSrc" required /></div>
+        <button type="submit" class="btn btn-primary w-100">Save Video</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="overlay" id="customerHistoryModal">
+    <div class="modal-box">
+      <div class="modal-header"><div><h3>📋 My Service & Product History</h3><small class="text-muted">Mobile number ya Order ID (#NL-...) se status track karein.</small></div><button type="button" class="close-btn" onclick="closeModal('customerHistoryModal')">✕</button></div>
+      <form onsubmit="searchCustomerHistory(event)" class="admin-card-box">
+        <div class="form-grid">
+          <div class="form-group mb-2"><label>Mobile Number *</label><input type="tel" id="lookupPhone" required /></div>
+          <div class="form-group mb-2"><label>Order ID (Optional)</label><input type="text" id="lookupId" placeholder="#NL-..." /></div>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 mt-2">🔍 Track My Records</button>
+      </form>
+      <div id="customerHistoryResults"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="buyNowModal"><div class="modal-box"><div class="modal-header"><h3>⚡ Quick Buy — Order Form</h3><button type="button" class="close-btn" onclick="closeModal('buyNowModal')">✕</button></div><div class="quick-buy-product" id="buyNowProductInfo"></div><div id="buyNowCheckoutMount"></div></div></div>
+
+  <div class="overlay" id="cartModal">
+    <div class="modal-box">
+      <div class="modal-header"><h3>🛍️ Your Shopping Cart</h3><div class="flex"><button type="button" id="clearCartBtn" class="btn btn-danger btn-sm" style="display:none;" onclick="clearCart()">🗑️ Clear</button><button type="button" class="close-btn" onclick="closeModal('cartModal')">✕</button></div></div>
+      <div id="cartItemsContainer"></div>
+      <div id="cartCheckoutMount" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION POPUP MODAL -->
+  <div class="overlay" id="confirmPopupModal" style="z-index:1200;">
+    <div class="modal-box" style="max-width:460px; text-align:center;">
+      <div style="width:64px;height:64px;margin:0 auto 14px;border-radius:999px;background:#dcfce7;color:#16a34a;font-size:2rem;display:flex;align-items:center;justify-content:center;font-weight:800;">✓</div>
+      <h3 id="cpTitle" style="color:var(--dark);margin-bottom:6px;">Order Confirmed!</h3>
+      <p id="cpSubtitle" class="text-muted" style="font-size:.9rem;margin-bottom:16px;">Aapka request successfully save ho gaya hai.</p>
+      <div id="cpDetails" class="admin-card-box" style="text-align:left;font-size:.88rem;line-height:1.6;"></div>
+      <div class="flex mt-3" style="flex-direction:column;">
+        <a id="cpWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa w-100 btn-lg">💬 Share on WhatsApp</a>
+        <button type="button" class="btn btn-primary w-100" onclick="closeModal('confirmPopupModal')">Done / Close</button>
+      </div>
+    </div>
+  </div>
+  <!-- <script src="js/app.js"></script> -->
+</body>
+</html>

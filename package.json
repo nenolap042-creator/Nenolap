@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "firebase": "^13.5.1"
+  },
+  "name": "nenolap-new",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "devDependencies": {
+    "serve": "^14.2.8",
+    "vite": "^8.4.6"
+  },
+  "scripts": {
+    "start": "serve",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
